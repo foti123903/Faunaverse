@@ -168,6 +168,34 @@ function renderAnimalsTable() {
     if (countEl) countEl.textContent = `${rows.length} / ${ANIMALS_DATA.length}`;
 }
 
+function alanReply(text) {
+    const q = text.toLowerCase().trim();
+    // AI-Agent stats command
+    if (q.includes("статистика") || q.includes("неше") || q.includes("сколько") || q.includes("count")) {
+        const redCount = ANIMALS_DATA.filter(a => a.status === "red").length;
+        return `📊 <strong>AI-агент талдауы:</strong> Базада барлығы <strong>${ANIMALS_DATA.length} жануар</strong> және <strong>${CATEGORIES.length} санат</strong> бар. Оның ішінде <strong>${redCount}</strong> түр Қызыл кітапқа енген / қорғауды қажет етеді.`;
+    }
+    if (q.includes("қызыл кітап") || q.includes("красная книга") || q.includes("red book")) {
+        const list = ANIMALS_DATA.filter(a => a.status === "red").map(a => a.name[currentLang] || a.name.kk).slice(0, 8).join(", ");
+        return `📕 <strong>Қызыл кітап (AI-агент іріктеуі):</strong> ${list} және т.б.`;
+    }
+    if (q.includes("телеграм") || q.includes("telegram") || q.includes("бот")) {
+        return `🤖 Telegram-бот: <a href="https://t.me/zooguide_2026_bot" target="_blank" rel="noopener"><strong>@zooguide_2026_bot</strong></a>`;
+    }
+    // Search across the 30 animals
+    const found = ANIMALS_DATA.find(a =>
+        a.name.kk.toLowerCase().includes(q) ||
+        a.name.ru.toLowerCase().includes(q) ||
+        a.name.en.toLowerCase().includes(q) ||
+        q.includes(a.name.kk.toLowerCase().split(" ")[0]) ||
+        q.includes(a.name.ru.toLowerCase().split(" ")[0])
+    );
+    if (found) {
+        return `${found.icon} <strong>${found.name[currentLang] || found.name.kk}</strong><br>🌍 ${found.habitat[currentLang] || found.habitat.kk}<br>⚖️ ${found.weight} кг<br>💡 ${found.fact[currentLang] || found.fact.kk}`;
+    }
+    return `Сәлем! Мен — <strong>Алан барыс</strong> (оқу прототипі). 🐾 30 жануардың кез келгенін жазып көр (мысалы: <em>қар барысы, киік, бүркіт, көк кит</em>) немесе <em>«статистика»</em>, <em>«Қызыл кітап»</em> деп сұра!`;
+}
+
 function initAlanChat() {
     const msgs = document.getElementById("chatMessages");
     const form = document.getElementById("chatForm");
@@ -180,34 +208,6 @@ function initAlanChat() {
         d.innerHTML = `<div class="msg-bubble">${html}</div>`;
         msgs.appendChild(d);
         msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    function alanReply(text) {
-        const q = text.toLowerCase().trim();
-        // AI-Agent stats command
-        if (q.includes("статистика") || q.includes("неше") || q.includes("сколько") || q.includes("count")) {
-            const redCount = ANIMALS_DATA.filter(a => a.status === "red").length;
-            return `📊 <strong>AI-агент талдауы:</strong> Базада барлығы <strong>${ANIMALS_DATA.length} жануар</strong> және <strong>${CATEGORIES.length} санат</strong> бар. Оның ішінде <strong>${redCount}</strong> түр Қызыл кітапқа енген / қорғауды қажет етеді.`;
-        }
-        if (q.includes("қызыл кітап") || q.includes("красная книга") || q.includes("red book")) {
-            const list = ANIMALS_DATA.filter(a => a.status === "red").map(a => a.name[currentLang] || a.name.kk).slice(0, 8).join(", ");
-            return `📕 <strong>Қызыл кітап (AI-агент іріктеуі):</strong> ${list} және т.б.`;
-        }
-        if (q.includes("телеграм") || q.includes("telegram") || q.includes("бот")) {
-            return `🤖 Telegram-бот: <a href="https://t.me/zooguide_2026_bot" target="_blank" rel="noopener"><strong>@zooguide_2026_bot</strong></a>`;
-        }
-        // Search across the 30 animals
-        const found = ANIMALS_DATA.find(a =>
-            a.name.kk.toLowerCase().includes(q) ||
-            a.name.ru.toLowerCase().includes(q) ||
-            a.name.en.toLowerCase().includes(q) ||
-            q.includes(a.name.kk.toLowerCase().split(" ")[0]) ||
-            q.includes(a.name.ru.toLowerCase().split(" ")[0])
-        );
-        if (found) {
-            return `${found.icon} <strong>${found.name[currentLang] || found.name.kk}</strong><br>🌍 ${found.habitat[currentLang] || found.habitat.kk}<br>⚖️ ${found.weight} кг<br>💡 ${found.fact[currentLang] || found.fact.kk}`;
-        }
-        return `Сәлем! Мен — <strong>Алан барыс</strong> (оқу прототипі). 🐾 30 жануардың кез келгенін жазып көр (мысалы: <em>қар барысы, киік, бүркіт, көк кит</em>) немесе <em>«статистика»</em>, <em>«Қызыл кітап»</em> деп сұра!`;
     }
 
     function send(val) {
@@ -253,3 +253,45 @@ function initFeedbackForm() {
         form.reset();
     });
 }
+
+// Барлық беттегі қалқымалы чат
+document.addEventListener("DOMContentLoaded", () => {
+    const css = document.createElement("style");
+    css.textContent = `
+    #alanBtn{position:fixed;right:18px;bottom:18px;z-index:1000;width:60px;height:60px;border:0;border-radius:50%;background:#1f6f4a;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 20px #0005}
+    #alanPanel{position:fixed;right:18px;bottom:90px;z-index:1000;width:min(360px,calc(100vw - 36px));height:min(480px,70vh);display:flex;flex-direction:column;background:#fff;color:#1d2b22;border-radius:18px;box-shadow:0 10px 40px #0005;overflow:hidden}
+    #alanPanel[hidden]{display:none}
+    #alanPanel header{background:#1f6f4a;color:#fff;padding:12px 16px;font-weight:700}
+    #alanMsgs{flex:1;overflow-y:auto;padding:12px}
+    #alanMsgs div{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:#eef3ef;width:fit-content;max-width:90%}
+    #alanMsgs div.me{margin-left:auto;background:#dcefe3}
+    #alanForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ddd}
+    #alanForm input{flex:1;min-width:0;padding:10px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+    #alanForm button{border:0;border-radius:10px;background:#1f6f4a;color:#fff;padding:0 14px;cursor:pointer}`;
+    document.head.appendChild(css);
+    document.body.insertAdjacentHTML("beforeend", `
+    <div id="alanPanel" hidden>
+        <header>🐾 Алан барыс — көмекші</header>
+        <div id="alanMsgs"><div>Сәлем! Жануар атын немесе «статистика», «Қызыл кітап» деп жаз.</div></div>
+        <form id="alanForm"><input placeholder="Сұрағыңды жаз..." aria-label="Сұрақ" required><button>➤</button></form>
+    </div>
+    <button id="alanBtn" aria-label="Чат">💬</button>`);
+    const panel = document.getElementById("alanPanel"), msgs = document.getElementById("alanMsgs");
+    const form = document.getElementById("alanForm"), input = form.querySelector("input");
+    const add = (html, me) => {
+        const d = document.createElement("div");
+        if (me) d.className = "me";
+        d.innerHTML = html;
+        msgs.appendChild(d);
+        msgs.scrollTop = msgs.scrollHeight;
+    };
+    document.getElementById("alanBtn").onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) input.focus(); };
+    form.onsubmit = e => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        add(v.replace(/&/g, "&amp;").replace(/</g, "&lt;"), true);
+        input.value = "";
+        setTimeout(() => add(alanReply(v)), 250);
+    };
+});
