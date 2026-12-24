@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бейсембай Мейірім — Портфолио</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo">Meiirim.B</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="menu">☰</button>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html" data-i18n="nav_team"></a></li><li><a href="index.html" data-i18n="nav_home" class="active"></a></li><li><a href="about.html" data-i18n="nav_about"></a></li><li><a href="skills.html" data-i18n="nav_skills"></a></li><li><a href="portfolio.html" data-i18n="nav_portfolio"></a></li><li><a href="contact.html" data-i18n="nav_contact"></a></li></ul>
+    <div class="nav-tools">
+      <div class="lang-switch">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="theme">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <div>
+    <p class="hero-greet" data-i18n="hero_greet"></p>
+    <h1 data-i18n="hero_name"></h1>
+    <p class="hero-spec" data-i18n="hero_spec"></p>
+    <p data-i18n="hero_text"></p>
+    <div class="btns">
+      <a class="btn primary" href="documents/resume.pdf" download data-i18n="btn_resume"></a>
+      <a class="btn ghost" href="contact.html" data-i18n="btn_contact"></a>
+    </div>
+  </div>
+  <img class="hero-photo" src="images/profile.jpg" alt="Бейсембай Мейірім">
+</section>
+
+<section class="grid">
+  <div class="card"><div class="stat">★</div><h3 data-i18n="hl1_t"></h3><p data-i18n="hl1_p"></p></div>
+  <div class="card"><div class="stat">116</div><h3 data-i18n="hl2_t"></h3><p data-i18n="hl2_p"></p></div>
+  <div class="card"><div class="stat">503</div><h3 data-i18n="hl3_t"></h3><p data-i18n="hl3_p"></p></div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span data-i18n="footer_rights"></span>
+    <span data-i18n="footer_ai"></span>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

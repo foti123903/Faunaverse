@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faunaverse — Ойнау</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand">
+            <img src="assets/logo.png" alt="Faunaverse" class="logo">
+            <span>Faunaverse</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html" class="" data-i18n="nav_home"></a>
+<a href="animals.html" class="" data-i18n="nav_animals"></a>
+<a href="media.html" class="" data-i18n="nav_media"></a>
+<a href="play.html" class="active" data-i18n="nav_play"></a>
+<a href="authors.html" class="" data-i18n="nav_authors"></a>
+        </nav>
+        <div class="header-controls">
+            <div class="lang-group">
+                <button class="lang-btn active" data-lang="kk">KZ</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <button id="themeToggle" class="theme-btn" aria-label="Theme">🌙</button>
+        </div>
+    </div>
+</header>
+<main>
+
+<section class="section container">
+    <div class="section-header">
+        <h1 style="font-size:2rem;margin-bottom:6px;" data-i18n="play_title"></h1>
+        <p data-i18n="ai_notice" class="notice"></p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+            <h3>🤖 Telegram-бот</h3>
+            <p style="margin:8px 0 14px;">@zooguide_2026_bot арқылы жануарлар туралы деректер мен викториналарды қолданыңыз.</p>
+            <a href="https://t.me/zooguide_2026_bot" target="_blank" rel="noopener" class="btn btn-telegram">🤖 Telegram ботты ашу</a>
+        </div>
+        <div class="card">
+            <h3>📊 Google Sheets деректер кестесі</h3>
+            <p style="margin:8px 0 14px;">6 санаттағы 30 жануардың толық ақпараты сақталған Google кестесі.</p>
+            <a href="https://docs.google.com/spreadsheets/d/13ZSCiDggMaKTtA1RfIJiynDg3JB0Jsc_kxzlBERCp-g/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-sheets">📊 Кестені ашу</a>
+        </div>
+    </div>
+
+    <div class="chat-box">
+        <div class="chat-head">
+            <img src="assets/banner.jpg" alt="Алан барыс">
+            <div>
+                <h3>Алан барыс — AI-агент & чат-бот</h3>
+                <small style="color:#c8f5d5;">● Желіде (оқу прототипі)</small>
+            </div>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+            <div class="msg bot"><div class="msg-bubble">Сәлем! Мен — <strong>Алан барыс</strong> 🐾. 30 жануардың кез келгенін сұра немесе <em>«статистика»</em> деп жаз!</div></div>
+        </div>
+        <div class="chips">
+            <button class="chip" data-q="Қар барысы">Қар барысы</button>
+            <button class="chip" data-q="Статистика">Статистика</button>
+            <button class="chip" data-q="Қызыл кітап">Қызыл кітап</button>
+            <button class="chip" data-q="Киік">Киік</button>
+            <button class="chip" data-q="Telegram бот">Telegram бот</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+            <input type="text" id="chatInput" placeholder="Сұрағыңды жаз..." required>
+            <button type="submit" class="btn btn-primary" data-i18n="btn_send"></button>
+        </form>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="card">
+        <h2>⚡ Интерактивті мини-тест</h2>
+        <form id="miniQuizForm" style="margin-top:12px;">
+            <div class="quiz-q">
+                <strong>1. Қазақстанның таулы аймақтарында мекендейтін Қызыл кітаптағы мысық?</strong>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="lion"> Арыстан</label>
+                    <label><input type="radio" name="q1" value="snow" required> Қар барысы</label>
+                    <label><input type="radio" name="q1" value="panda"> Панда</label>
+                </div>
+            </div>
+            <div class="quiz-q">
+                <strong>2. Жер бетіндегі ең алып жануар?</strong>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="ele"> Піл</label>
+                    <label><input type="radio" name="q2" value="whale" required> Көк кит</label>
+                    <label><input type="radio" name="q2" value="shark"> Акула</label>
+                </div>
+            </div>
+            <div class="quiz-q">
+                <strong>3. Сағатына 80 км жүгіретін Қазақстан даласының символы?</strong>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="saiga" required> Киік (Ақбөкен)</label>
+                    <label><input type="radio" name="q3" value="owl"> Үкі</label>
+                    <label><input type="radio" name="q3" value="frog"> Жасыл бақа</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Нәтижені тексеру</button>
+            <div id="quizResult" class="success-msg"></div>
+        </form>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-header">
+        <h2>📝 Google Форма (Толық тест)</h2>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQwQxdBWLjuTmN4phj6f4Z01SNusFhTxsxx6Ce3sABqCR55g/viewform?usp=publish-editor" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Жаңа бетте ашу ↗</a>
+    </div>
+    <div class="card iframe-card" style="padding:0;overflow:hidden;">
+        <iframe class="form-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSeQwQxdBWLjuTmN4phj6f4Z01SNusFhTxsxx6Ce3sABqCR55g/viewform?embedded=true" title="Google Forms" loading="lazy"></iframe>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-header"><h2>🗺️ Google Maps — Қазақстан табиғаты (Іле-Алатау ұлттық паркі)</h2></div>
+    <div class="card iframe-card" style="padding:0;overflow:hidden;">
+        <iframe class="map-iframe" src="https://www.google.com/maps?q=Ile-Alatau+National+Park,+Kazakhstan&output=embed" title="Google Maps" loading="lazy"></iframe>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="card">
+        <h2 data-i18n="feedback_title"></h2>
+        <p class="notice" data-i18n="feedback_notice" style="margin-top:8px;"></p>
+        <form id="feedbackForm" class="form-grid">
+            <div class="form-field"><label>Аты-жөні *</label><input type="text" id="fbName" required></div>
+            <div class="form-field"><label>Email *</label><input type="email" id="fbEmail" required></div>
+            <div class="form-field" style="grid-column:1 / -1;"><label>Хабарлама *</label><textarea id="fbMsg" rows="3" required></textarea></div>
+            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-primary" data-i18n="btn_send"></button><div id="fbResult"></div></div>
+        </form>
+    </div>
+</section>
+
+</main>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <div class="footer-brand">
+                <img src="assets/logo.png" alt="Faunaverse" class="footer-logo">
+                <span>Faunaverse © 2026</span>
+            </div>
+            <div class="footer-meta">
+                Авторлар: <strong>Бейсембай Мейірім, Абитова Фатима</strong><br>
+                Пән: <strong>АКТ (Ақпараттық-коммуникациялық технологиялар)</strong><br>
+                Оқу орны / Факультет: <em>(Өз оқу орныңызды осында жазуға болады)</em><br>
+                Мамандық: <em>(Өз мамандығыңызды осында жазуға болады)</em>
+            </div>
+        </div>
+        <div class="footer-links">
+            <strong>Бөлімдер</strong>
+            <a href="index.html" data-i18n="nav_home"></a>
+            <a href="animals.html" data-i18n="nav_animals"></a>
+            <a href="media.html" data-i18n="nav_media"></a>
+            <a href="play.html" data-i18n="nav_play"></a>
+            <a href="authors.html" data-i18n="nav_authors"></a>
+        </div>
+        <div class="footer-links">
+            <strong>Байланыс</strong>
+            <a href="https://t.me/zooguide_2026_bot" target="_blank" rel="noopener">🤖 Telegram: @zooguide_2026_bot</a>
+            <a href="mailto:faunaverse@example.com">✉️ faunaverse@example.com</a>
+            <a href="https://docs.google.com/spreadsheets/d/13ZSCiDggMaKTtA1RfIJiynDg3JB0Jsc_kxzlBERCp-g/edit?usp=sharing" target="_blank" rel="noopener">📊 Google Sheets</a>
+            <button id="backTop" class="back-top" data-i18n="back_top"></button>
+        </div>
+    </div>
+</footer>
+<script src="js/animals-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

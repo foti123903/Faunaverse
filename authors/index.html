@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жоба авторлары</title>
+<link rel="stylesheet" href="meiirim/css/style.css">
+<style>
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; padding: 10px 0 40px; }
+.person { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.person img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: top; background: var(--border); }
+.person-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.person h2 { margin: 0; font-size: 1.5rem; }
+.person .role { margin: 0; font-weight: 600; }
+.person .contact-line { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.person .btn { align-self: flex-start; margin-top: auto; }
+.lead { max-width: 60ch; }
+.page-head { padding: 50px 0 24px; }
+.person.fatima .btn.primary { background: linear-gradient(135deg, #d6336c 0%, #1e2a52 100%); }
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container nav">
+<a href="../index.html" class="logo" data-i18n="back"></a>
+<div class="nav-tools">
+<div class="lang-switch">
+<button type="button" data-lang="kk">KZ</button>
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+</div>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="theme">🌙</button>
+</div>
+</div>
+</header>
+<main class="container">
+<section class="page-head">
+<h1 data-i18n="title"></h1>
+<p class="lead" data-i18n="lead"></p>
+</section>
+<section class="team">
+<article class="person fatima">
+<img src="fatima/images/profile.jpg" alt="Абитова Фатима">
+<div class="person-body">
+<h2 data-i18n="f_name"></h2>
+<p class="role" data-i18n="f_role"></p>
+<p data-i18n="f_text"></p>
+<p class="contact-line">fatima.abitova@narxoz.kz</p>
+<a class="btn primary" href="fatima/index.html" data-i18n="open"></a>
+</div>
+</article>
+<article class="person">
+<img src="meiirim/images/profile.jpg" alt="Бейсембай Мейірім">
+<div class="person-body">
+<h2 data-i18n="m_name"></h2>
+<p class="role" data-i18n="m_role"></p>
+<p data-i18n="m_text"></p>
+<p class="contact-line">Instagram: @_meyrrw</p>
+<a class="btn primary" href="meiirim/index.html" data-i18n="open"></a>
+</div>
+</article>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<span data-i18n="footer"></span>
+</div>
+</footer>
+<script>
+const T = {
+  kk: { back: "← Басты сайтқа", title: "Жоба авторлары", lead: "Жобаны Нархоз университетінің екі бірінші курс студенті жасады. Әрқайсысының портфолиосын ашып көріңіз.",
+    f_name: "Абитова Фатима", f_role: "Мейрамхана ісі және қонақжайлық", f_text: "Билеймін, домбыра тартамын, сайттар мен Telegram-боттар жасаймын.",
+    m_name: "Бейсембай Мейірім", m_role: "Мейрамхана ісі және мейманхана бизнесі", m_text: "Тілдерді үйренемін, жасанды интеллектімен жұмыс істеймін, қайырымдылықпен айналысамын.",
+    open: "Портфолионы ашу", footer: "© 2026 Жоба авторлары" },
+  ru: { back: "← На главный сайт", title: "Авторы проекта", lead: "Проект создали две студентки 1 курса Университета Нархоз. Откройте портфолио каждой из них.",
+    f_name: "Абитова Фатима", f_role: "Ресторанное дело и гостеприимство", f_text: "Танцую, играю на домбре, создаю сайты и Telegram-боты.",
+    m_name: "Бейсембай Мейрим", m_role: "Ресторанное дело и гостиничный бизнес", m_text: "Изучаю языки, работаю с инструментами ИИ, занимаюсь благотворительностью.",
+    open: "Открыть портфолио", footer: "© 2026 Авторы проекта" },
+  en: { back: "← Back to main site", title: "Project authors", lead: "This project was created by two first-year students of Narxoz University. Open each portfolio to learn more.",
+    f_name: "Fatima Abitova", f_role: "Restaurant Business and Hospitality", f_text: "I dance, play the dombra, and build websites and Telegram bots.",
+    m_name: "Meiirim Beisembay", m_role: "Restaurant and Hotel Business", m_text: "I study languages, work with AI tools and do charity work.",
+    open: "Open portfolio", footer: "© 2026 Project authors" }
+};
+function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function applyLanguage(lang) {
+  if (!T[lang]) lang = "kk";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T[lang][el.dataset.i18n]; });
+  document.querySelectorAll(".lang-switch button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  safeSet("portfolio-lang", lang);
+}
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".lang-switch button").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(safeGet("portfolio-theme") || (prefersDark ? "dark" : "light"));
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next); safeSet("portfolio-theme", next);
+  });
+  applyLanguage(safeGet("portfolio-lang") || "kk");
+});
+</script>
+</body>
+</html>

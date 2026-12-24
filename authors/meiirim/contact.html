@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Байланыс — Бейсембай Мейірім</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo">Meiirim.B</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="menu">☰</button>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html" data-i18n="nav_team"></a></li><li><a href="index.html" data-i18n="nav_home"></a></li><li><a href="about.html" data-i18n="nav_about"></a></li><li><a href="skills.html" data-i18n="nav_skills"></a></li><li><a href="portfolio.html" data-i18n="nav_portfolio"></a></li><li><a href="contact.html" data-i18n="nav_contact" class="active"></a></li></ul>
+    <div class="nav-tools">
+      <div class="lang-switch">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="theme">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+
+<section class="block">
+  <h2 class="section-title" data-i18n="contact_title"></h2>
+  <p data-i18n="contact_text"></p>
+  <div class="social">
+    <h3 data-i18n="social_title"></h3>
+    <a href="https://instagram.com/_meyrrw" target="_blank" rel="noopener">Instagram: @_meyrrw</a>
+    <a href="https://tiktok.com/@_amanemis" target="_blank" rel="noopener">TikTok: @_amanemis</a>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="section-title" data-i18n="form_title"></h2>
+  <form class="form" id="contact-form" novalidate>
+    <label><span data-i18n="f_name"></span>
+      <input type="text" name="name" required>
+      <span class="error" id="err-name"></span>
+    </label>
+    <label><span data-i18n="f_email"></span>
+      <input type="email" name="email" required>
+      <span class="error" id="err-email"></span>
+    </label>
+    <label><span data-i18n="f_msg"></span>
+      <textarea name="message" required></textarea>
+      <span class="error" id="err-msg"></span>
+    </label>
+    <button class="btn primary" type="submit" data-i18n="f_send"></button>
+    <p class="form-msg" id="form-result" aria-live="polite"></p>
+  </form>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span data-i18n="footer_rights"></span>
+    <span data-i18n="footer_ai"></span>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
